@@ -22,7 +22,7 @@
             <div class="text-muted small">Status</div>
             <div class="fs-5">{{ mt.status_badge(device.lastStatus) }}</div>
             <div class="small text-muted mt-1">
-                {{ device.lastPolledAt ? device.lastPolledAt|date('M j, H:i', 'America/Los_Angeles') : 'Never polled' }}
+                {{ device.lastPolledAt ? device.lastPolledAt|date('M j, H:i', 'America/Vancouver') : 'Never polled' }}
             </div>
         </div></div>
     </div>
@@ -103,7 +103,7 @@
                 <tbody>
                     {% for s in recent %}
                     <tr>
-                        <td><small>{{ s.polledAt|date('M j, H:i:s', 'America/Los_Angeles') }}</small></td>
+                        <td><small>{{ s.polledAt|date('M j, H:i:s', 'America/Vancouver') }}</small></td>
                         <td>{{ mt.status_badge(s.status) }}</td>
                         <td><small>{{ s.remoteName ?: (s.remoteMac ?: '–') }}</small></td>
                         <td>{{ mt.signal(s.signalStrength) }}</td>

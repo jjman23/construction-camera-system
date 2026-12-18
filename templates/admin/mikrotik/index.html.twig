@@ -61,7 +61,7 @@
                             <td>{{ mt.uptime(linked ? s.uptimeSeconds : null) }}</td>
                             <td>
                                 {% if device.lastPolledAt %}
-                                    <small>{{ device.lastPolledAt|date('M j, H:i', 'America/Los_Angeles') }}</small>
+                                    <small>{{ device.lastPolledAt|date('M j, H:i', 'America/Vancouver') }}</small>
                                 {% else %}
                                     <small class="text-muted">Never</small>
                                 {% endif %}

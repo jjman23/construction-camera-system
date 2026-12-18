@@ -72,7 +72,7 @@ class MikrotikController extends AbstractController
         }
         $history = $this->mikrotik->history($device, new \DateTime(self::RANGES[$range]));
 
-        $pacific = new \DateTimeZone('America/Los_Angeles');
+        $pacific = new \DateTimeZone('America/Vancouver');
         $points = [];
         foreach ($history as $s) {
             $t = (clone $s->getPolledAt())->setTimezone($pacific);

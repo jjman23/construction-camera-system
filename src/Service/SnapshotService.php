@@ -115,7 +115,7 @@ class SnapshotService
 
         try {
             // Create directory structure using Pacific time
-            $pacificTime = new \DateTime('now', new \DateTimeZone('America/Los_Angeles'));
+            $pacificTime = new \DateTime('now', new \DateTimeZone('America/Vancouver'));
             $dateDir = $pacificTime->format('Ymd');
             $cameraDir = $this->imagesBasePath . "/cam{$camera->getId()}";
             $dayDir = $cameraDir . "/{$dateDir}";
@@ -312,7 +312,7 @@ class SnapshotService
     public function cleanupOldFiles(): array
     {
         $stats = ['dirs_thinned' => 0, 'files_deleted' => 0, 'logs_deleted' => 0];
-        $pacific = new \DateTimeZone('America/Los_Angeles');
+        $pacific = new \DateTimeZone('America/Vancouver');
         $fullRetentionCutoff = new \DateTime('-90 days', $pacific);
 
         // Purge snapshot log entries older than 90 days

@@ -116,7 +116,7 @@ class MainController extends AbstractController
         }
 
         // Get today's date for gallery (Pacific time)
-        $pacificNow = new \DateTime('now', new \DateTimeZone('America/Los_Angeles'));
+        $pacificNow = new \DateTime('now', new \DateTimeZone('America/Vancouver'));
         $date = $pacificNow->format('Ymd');
         $galleryData = $this->getGalleryImages($camera, $date);
 
@@ -199,7 +199,7 @@ class MainController extends AbstractController
             throw $this->createNotFoundException('Gallery not available for this camera');
         }
 
-        $pacificNow = new \DateTime('now', new \DateTimeZone('America/Los_Angeles'));
+        $pacificNow = new \DateTime('now', new \DateTimeZone('America/Vancouver'));
         $date = $pacificNow->format('Ymd');
         $galleryData = $this->getGalleryImages($camera, $date);
 
