@@ -14,13 +14,19 @@ class SnapshotService
     private string $ffmpegPath;
     private EntityManagerInterface $entityManager;
     private LoggerInterface $logger;
+    private string $restreamerUrl;
+    private string $publicBaseUrl;
 
     public function __construct(
         string $imagesBasePath,
         string $ffmpegPath,
         EntityManagerInterface $entityManager,
-        LoggerInterface $logger
+        LoggerInterface $logger,
+        string $restreamerUrl = '',
+        string $publicBaseUrl = ''
     ) {
+        $this->restreamerUrl = rtrim($restreamerUrl, '/');
+        $this->publicBaseUrl = rtrim($publicBaseUrl, '/');
         $this->imagesBasePath = rtrim($imagesBasePath, '/');
         $this->ffmpegPath = $ffmpegPath;
         $this->entityManager = $entityManager;
@@ -124,11 +130,13 @@ class SnapshotService
             $fullImagePath = $dayDir . "/{$filename}";
             $thumbnailPath = $thumbnailDir . "/thumbnail-{$filename}";
 
+            $sourceUrl = $this->resolveCaptureUrl($camera->getRtspUrl());
+
             // Capture full-size snapshot
-            $this->captureSnapshot($camera->getRtspUrl(), $fullImagePath);
+            $this->captureSnapshot($sourceUrl, $fullImagePath);
             
             // Capture thumbnail
-            $this->captureSnapshot($camera->getRtspUrl(), $thumbnailPath, 192, 108);
+            $this->captureSnapshot($sourceUrl, $thumbnailPath, 192, 108);
 
             // Verify files were created
             if (!file_exists($fullImagePath)) {
@@ -187,6 +195,20 @@ class SnapshotService
                 'skipped' => false
             ];
         }
+    }
+
+    /**
+     * Rewrite public Restreamer HLS URLs to the local Restreamer instance, so capture
+     * does not depend on the public DNS / proxy / ALB path (which may be paused).
+     */
+    private function resolveCaptureUrl(string $url): string
+    {
+        if ($this->publicBaseUrl !== '' && $this->restreamerUrl !== ''
+            && str_starts_with($url, $this->publicBaseUrl . '/')) {
+            return $this->restreamerUrl . '/memfs/' . substr($url, strlen($this->publicBaseUrl) + 1);
+        }
+
+        return $url;
     }
 
     /**

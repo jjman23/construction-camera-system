@@ -24,6 +24,8 @@ services:
         arguments:
             $imagesBasePath: '%app.camera_images_path%'
             $ffmpegPath: '%app.camera.ffmpeg_path%'
+            $restreamerUrl: '%env(RESTREAMER_URL)%'
+            $publicBaseUrl: '%env(RESTREAMER_PUBLIC_BASE_URL)%'
 
     # Controllers
     App\Controller\AdminController:
